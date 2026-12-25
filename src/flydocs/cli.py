@@ -66,7 +66,7 @@ def search(query, config_path):
     "--type",
     "doc_type",
     default="Guide",
-    type=click.Choice(["Concept", "Guide", "Reference", "Example"]),
+    type=click.Choice(["Concept", "Guide", "Reference", "Example", "Decision"]),
     help="OKF document type.",
 )
 def init(path, doc_type):
