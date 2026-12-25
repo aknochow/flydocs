@@ -27,7 +27,7 @@ in real use in this directory.
 
 | Field | Required? | Notes |
 |-------|-----------|-------|
-| `type` | **Required** | One of `Concept`, `Guide`, `Reference`, `Example` — see [Choosing a Type](okf.md#choosing-a-type). |
+| `type` | **Required** | One of `Concept`, `Guide`, `Reference`, `Example`, `Decision` — see [Choosing a Type](okf.md#choosing-a-type). |
 | `title` | **Required** | Page title. |
 | `description` | **Required** | One-line summary. |
 | `tags` | Optional | Search/grouping keywords. |
@@ -95,7 +95,7 @@ of you.
 
 2. **Classify each file's type**, using [Choosing a Type](okf.md#choosing-a-type):
    learning → `Concept`, doing → `Guide`, looking up → `Reference`,
-   copying → `Example`. If a file doesn't cleanly fit one type, that's
+   copying → `Example`, recording a choice → `Decision`. If a file doesn't cleanly fit one type, that's
    often a sign it should be split, not a sign the type system is
    wrong for it.
 
@@ -123,8 +123,8 @@ of you.
 | Warning | What it means | Fix |
 |---------|---------------|-----|
 | `missing frontmatter` | No `---` block at all, or the block failed to parse as YAML (check the flydocs build log for a matching `Invalid YAML frontmatter` message) | Add a frontmatter block; if one exists but isn't being read, check for invalid YAML (e.g. an unquoted value containing `: `) |
-| `missing required field 'type'` | No `type:` key | Add `type:`, one of the four OKF types |
-| `type 'X' not in {...}` | `type` is set but isn't one of the four valid values | Fix the value — check for a typo or an invented type |
+| `missing required field 'type'` | No `type:` key | Add `type:`, one of the five types |
+| `type 'X' not in {...}` | `type` is set but isn't one of the five valid values | Fix the value — check for a typo or an invented type |
 | `missing field 'title'` / `missing field 'description'` | Field absent or empty | Add real content, not a placeholder |
 | `not in nav` | File exists but isn't referenced in `flydocs.toml`'s `[[nav]]` | Add an entry, or omit `[[nav]]` entirely to use directory-based navigation |
 | `broken link to 'X'` | A relative markdown link points at a file that doesn't exist | Fix the path, or remove the link |

@@ -11,7 +11,7 @@ import yaml
 
 logger = logging.getLogger(__name__)
 
-VALID_TYPES = {"Concept", "Guide", "Reference", "Example"}
+VALID_TYPES = {"Concept", "Guide", "Reference", "Example", "Decision"}
 VALID_STATUSES = {"draft", "stable", "deprecated"}
 DEFAULT_STATUS = "stable"
 

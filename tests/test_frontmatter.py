@@ -120,7 +120,7 @@ class TestExtractTitle:
 
 class TestValidTypes:
     def test_expected_types(self):
-        assert VALID_TYPES == {"Concept", "Guide", "Reference", "Example"}
+        assert VALID_TYPES == {"Concept", "Guide", "Reference", "Example", "Decision"}
 
 
 class TestNormalizeTags:

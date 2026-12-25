@@ -40,7 +40,7 @@ tags: [quickstart, install]
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `type` | string | Document category. One of the four OKF types below. |
+| `type` | string | Document category. One of the five types below. |
 | `title` | string | Page title. Used in browser tab, nav, and search results. |
 | `description` | string | One-line summary. Used in HTML meta, search index, and previews. |
 
@@ -110,7 +110,7 @@ set shows a "Last updated" line in the footer.
 
 ## Document Types
 
-OKF defines four content types. Every document belongs to exactly one.
+FlyDocs uses five content types. Every document belongs to exactly one.
 
 ### Concept
 
@@ -168,6 +168,19 @@ description: Run Claude Code in sandboxes using Google Vertex AI as the provider
 
 Examples: integration recipes, sample configurations, worked use cases.
 
+### Decision
+
+Records **what was decided** and **why**, at one point in time. Keep it as
+history: write a new decision to replace an old one.
+
+```yaml
+type: Decision
+title: Use PostgreSQL for session storage
+description: Why sessions moved from local files to PostgreSQL.
+```
+
+Examples: architecture decision records (ADRs).
+
 ## Choosing a Type
 
 | I want to explain... | Type |
@@ -176,6 +189,7 @@ Examples: integration recipes, sample configurations, worked use cases.
 | How to accomplish a specific task | Guide |
 | The exact options, fields, or API surface | Reference |
 | A complete working scenario to copy | Example |
+| What was decided and why, such as an ADR | Decision |
 
 When in doubt: if the reader is **learning**, it is a Concept. If the
 reader is **doing**, it is a Guide. If the reader is **looking up**, it
@@ -268,7 +282,7 @@ but uses its own documentation-oriented type system:
 
 | Google OKF types | FlyDocs OKF types |
 |-----------------|-------------------|
-| datasets, tables, references | Concept, Guide, Reference, Example |
+| datasets, tables, references | Concept, Guide, Reference, Example, Decision |
 
 FlyDocs does not use Google's tooling, their BigQuery agent, or their
 data catalog types. No `pip install` of Google's package is needed.
