@@ -610,7 +610,10 @@ details[open] > summary .pf-v6-c-nav__toggle-icon {
   padding-left: 1.5rem;
 }
 
+.pf-v6-c-content ul { list-style: disc; }
 .pf-v6-c-content li { margin-bottom: 0.35rem; }
+.pf-v6-c-content li > ul,
+.pf-v6-c-content li > ol { margin-top: 0.35rem; margin-bottom: 0; }
 
 /* Links */
 .pf-v6-c-content a {
@@ -866,7 +869,14 @@ h4:hover .flydocs-anchor {
   }
 
   .flydocs-masthead {
-    grid-template-columns: auto 1fr auto;
+    grid-template-columns: minmax(0, auto) minmax(90px, 1fr) auto;
+    gap: 0.5rem;
+    padding: 0 1rem;
+  }
+
+  .flydocs-search {
+    width: 100%;
+    max-width: 160px;
   }
 
 }
