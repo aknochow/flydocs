@@ -9,7 +9,7 @@ import sys
 from importlib import resources
 from pathlib import Path
 
-import markdown
+from markdown_it import MarkdownIt
 
 from flydocs.badges import build_badge_html, expand_inline_badges
 from flydocs.config import Config
@@ -23,6 +23,7 @@ from flydocs.frontmatter import (
 )
 from flydocs.linker import md_to_slug, rewrite_links
 from flydocs.nav import build_sidebar, load_nav
+from flydocs.render import create_renderer
 from flydocs.theme import render_page
 
 
@@ -58,7 +59,7 @@ def build_page(
     config: Config,
     nav: list[dict],
     badges_html: str,
-    md_converter: markdown.Markdown,
+    md_converter: MarkdownIt,
 ) -> None:
     """Build a single page from a markdown file."""
     with open(os.path.join(config.docs_dir, md_rel)) as f:
@@ -70,8 +71,7 @@ def build_page(
 
     body = expand_inline_badges(body, config.badges)
 
-    content = md_converter.convert(body)
-    md_converter.reset()
+    content = md_converter.render(body)
 
     content = rewrite_links(content, md_rel, config.base_path)
     sidebar = build_sidebar(nav, md_rel, config.base_path, config.sidebar)
@@ -156,13 +156,7 @@ def build_site(config: Config, clean: bool = False) -> None:
     nav = load_nav(config.nav)
     badges_html = build_badge_html(config.badges)
 
-    md = markdown.Markdown(
-        extensions=["tables", "fenced_code", "codehilite", "toc"],
-        extension_configs={
-            "codehilite": {"css_class": "highlight", "guess_lang": False},
-            "toc": {"permalink": "#", "permalink_class": "flydocs-anchor"},
-        },
-    )
+    md = create_renderer()
 
     print("Build started")
 
